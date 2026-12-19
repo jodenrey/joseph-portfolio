@@ -48,6 +48,7 @@ export function Skills() {
             id="skill-panel"
             aria-live="polite"
             aria-atomic="true"
+            data-reveal
           >
             <div key={selected}>
               <h3>{active.category}</h3>

@@ -11,16 +11,28 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const sections = siteConfig.nav.map(({ href }) =>
       document.querySelector(href),
     );
+    const progress = CSS.supports("animation-timeline: scroll(root block)")
+      ? null
+      : progressRef.current;
     let last = "";
     const update = () => {
-      const atBottom =
-        Math.ceil(window.innerHeight + window.scrollY) >=
-        document.documentElement.scrollHeight;
+      const scrollRange =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const scrollTop = window.scrollY;
+      const atBottom = Math.ceil(scrollTop) >= scrollRange;
+      if (progress) {
+        const fraction = scrollRange > 0 ? scrollTop / scrollRange : 0;
+        progress.style.setProperty(
+          "--scroll-progress",
+          String(Math.max(0, Math.min(fraction, 1))),
+        );
+      }
       const current = sections
         .filter(
           (section) =>
@@ -36,9 +48,12 @@ export function Navbar() {
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+    const resize = progress ? new ResizeObserver(update) : null;
+    resize?.observe(document.body);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      resize?.disconnect();
     };
   }, []);
 
@@ -71,6 +86,7 @@ export function Navbar() {
 
   return (
     <header className="site-header" ref={menuRef}>
+      <span className="scroll-progress" aria-hidden="true" ref={progressRef} />
       <div className="wrap nav-inner">
         <Wordmark onClick={() => setOpen(false)} />
         <nav className="desktop-nav" aria-label="Main navigation">

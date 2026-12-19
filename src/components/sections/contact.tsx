@@ -117,6 +117,7 @@ export function Contact() {
           className="contact-form"
           onSubmit={onSubmit}
           aria-busy={state === "submitting"}
+          data-reveal
         >
           <Field label="Your name" htmlFor="contact-name">
             <input

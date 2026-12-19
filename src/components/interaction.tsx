@@ -3,28 +3,70 @@
 import { useEffect } from "react";
 import { animate } from "framer-motion/dom/mini";
 
-function revealSections(signal: AbortSignal) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(target);
-      const animation = animate(
-        target,
-        {
-          opacity: [0.45, 1],
-          transform: ["translateY(18px)", "translateY(0px)"],
-        },
-        { duration: 0.5, ease: [0.2, 0.75, 0.25, 1] },
-      );
-      signal.addEventListener("abort", () => animation.complete(), {
-        once: true,
-      });
+function revealContent(signal: AbortSignal, revealed: WeakSet<Element>) {
+  const selector = "[data-reveal]";
+  const running = new Set<ReturnType<typeof animate>>();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      let delay = 0;
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || !target.isConnected || revealed.has(target))
+          continue;
+        observer.unobserve(target);
+        revealed.add(target);
+        if (target.contains(document.activeElement)) continue;
+
+        const animation = animate(
+          target,
+          {
+            opacity: [0.4, 1],
+            translate: ["0 26px", "none"],
+          },
+          { duration: 0.55, delay, ease: [0.22, 0.75, 0.23, 1] },
+        );
+        running.add(animation);
+        void animation.then(() => running.delete(animation));
+        delay = Math.min(delay + 0.065, 0.13);
+      }
+    },
+    { rootMargin: "0px 0px -6% 0px" },
+  );
+
+  const observe = (element: Element) => {
+    if (!revealed.has(element)) observer.observe(element);
+  };
+  document.querySelectorAll(selector).forEach(observe);
+
+  // Changing the project filter replaces the cards.
+  const projects = document.getElementById("projects");
+  const mutations = new MutationObserver((records) => {
+    for (const record of records) {
+      for (const node of record.removedNodes) {
+        if (!(node instanceof Element) || node.isConnected) continue;
+        if (node.matches(selector)) observer.unobserve(node);
+        node.querySelectorAll(selector).forEach((item) => {
+          observer.unobserve(item);
+        });
+      }
+      for (const node of record.addedNodes) {
+        if (!(node instanceof Element) || !node.isConnected) continue;
+        if (node.matches(selector)) observe(node);
+        node.querySelectorAll(selector).forEach(observe);
+      }
     }
   });
-  document
-    .querySelectorAll("[data-reveal]")
-    .forEach((item) => observer.observe(item));
-  signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+  if (projects) mutations.observe(projects, { childList: true, subtree: true });
+
+  signal.addEventListener(
+    "abort",
+    () => {
+      observer.disconnect();
+      mutations.disconnect();
+      running.forEach((animation) => animation.cancel());
+      running.clear();
+    },
+    { once: true },
+  );
 }
 
 async function enablePointerEffects(signal: AbortSignal) {
@@ -81,13 +123,14 @@ export function Interactions() {
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const pointer = matchMedia("(pointer: fine)");
+    const revealed = new WeakSet<Element>();
     let controller: AbortController | undefined;
     function sync() {
       controller?.abort();
       if (!motion.matches) return;
       controller = new AbortController();
       const { signal } = controller;
-      revealSections(signal);
+      revealContent(signal, revealed);
       if (!pointer.matches) return;
       window.addEventListener(
         "pointermove",

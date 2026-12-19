@@ -82,6 +82,7 @@ export function Projects() {
                 className="project-card"
                 id={project.id}
                 key={project.id}
+                data-reveal
                 data-lead={index === 0 && featured.length % 2 === 1}
               >
                 <div className="preview">

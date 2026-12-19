@@ -106,6 +106,36 @@ svg.lucide {
   background: color-mix(in srgb, var(--page) 90%, transparent);
   backdrop-filter: blur(18px);
 }
+.scroll-progress {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-progress {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-end), var(--accent));
+    transform: scaleX(var(--scroll-progress, 0));
+    transform-origin: left;
+    pointer-events: none;
+  }
+  @supports (animation-timeline: scroll(root block)) {
+    .scroll-progress {
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
 .nav-inner,
 .desktop-nav,
 .nav-actions,
@@ -385,7 +415,6 @@ h1 > span {
 }
 @media (prefers-reduced-motion: no-preference) {
   .study[open],
-  .projects-grid,
   .project-archive:not([hidden]),
   .skill-panel > div,
   .experience-item[open] .experience-details,

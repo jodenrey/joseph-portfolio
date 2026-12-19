@@ -13,6 +13,7 @@ export async function GitHubActivity() {
       id="github"
       className={styles.panel}
       aria-labelledby="github-title"
+      data-reveal
     >
       <div className={styles.header}>
         <h3 id="github-title">

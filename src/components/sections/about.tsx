@@ -11,7 +11,7 @@ export function About() {
       <div className="wrap">
         <SectionHeader eyebrow="03 / About me" title="Behind the code" />
         <div className="about-grid">
-          <div className="portrait-frame">
+          <div className="portrait-frame" data-reveal>
             <Image
               src={profileImage}
               alt="Joseph Dennis Reyes by the waterfront"
@@ -24,7 +24,7 @@ export function About() {
               {siteConfig.location}
             </span>
           </div>
-          <div className="about-copy">
+          <div className="about-copy" data-reveal>
             <h3>Hi, I’m Joseph.</h3>
             {siteConfig.about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -37,7 +37,7 @@ export function About() {
               Say hello <ArrowUpRight size={17} />
             </a>
           </div>
-          <a className="about-note" href="#achievements">
+          <a className="about-note" href="#achievements" data-reveal>
             <span>
               <span className="mono">
                 <GraduationCap size={17} /> BS Computer Science
