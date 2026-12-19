@@ -94,10 +94,6 @@
   color: var(--muted);
   margin-bottom: 21px;
 }
-.experience-location a {
-  margin-left: 12px;
-  color: var(--accent);
-}
 
 /* Profile and stack */
 .about-grid {

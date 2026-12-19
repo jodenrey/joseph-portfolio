@@ -38,7 +38,6 @@ export type Project = {
 export type ExperienceItem = {
   role: string;
   company: string;
-  companyUrl?: string;
   period: string;
   location?: string;
   bullets: string[];
@@ -615,7 +614,6 @@ export const siteConfig = {
     {
       role: "Software Developer",
       company: "Watsons Philippines",
-      companyUrl: "https://www.watsons.com.ph/",
       period: "Aug 2025 — Mar 2026",
       location: "Pasay, NCR, Philippines",
       bullets: [
@@ -637,7 +635,6 @@ export const siteConfig = {
     {
       role: "Full-Stack Developer Intern",
       company: "Weberlly",
-      companyUrl: "https://weberlly.com/",
       period: "Feb 2025 — May 2025",
       location: "San Jose del Monte, Bulacan, Philippines",
       bullets: [

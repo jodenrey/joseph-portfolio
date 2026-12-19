@@ -37,18 +37,7 @@ export function Experience() {
                 <Plus className="experience-expand" size={20} />
               </summary>
               <div className="experience-details">
-                <p className="experience-location">
-                  {item.location}
-                  {item.companyUrl && (
-                    <a
-                      href={item.companyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Company site ↗
-                    </a>
-                  )}
-                </p>
+                <p className="experience-location">{item.location}</p>
                 <ul>
                   {item.bullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>
