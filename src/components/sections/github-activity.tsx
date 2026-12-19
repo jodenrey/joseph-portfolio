@@ -7,12 +7,6 @@ import styles from "./github-activity.module.css";
 export async function GitHubActivity() {
   const author = siteConfig.handles.github;
   const days = await getGitHubCalendar(author);
-  const query = new URLSearchParams({
-    q: `author:${author} is:public`,
-    type: "commits",
-    s: "author-date",
-    o: "desc",
-  });
 
   return (
     <section
@@ -33,7 +27,7 @@ export async function GitHubActivity() {
         </h3>
         <a
           className="text-link"
-          href={`https://github.com/search?${query}`}
+          href={siteConfig.socials.github}
           target="_blank"
           rel="noopener noreferrer"
         >
