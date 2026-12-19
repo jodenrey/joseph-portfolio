@@ -5,30 +5,27 @@ import { SectionHeader } from "@/components/ui/section-header";
 export function Experience() {
   return (
     <section id="experience" className="section experience-section">
-      <div className="container experience-grid">
+      <div className="wrap split">
         <div className="experience-intro">
-          <SectionHeader
-            eyebrow="02 / THE JOURNEY"
-            title="Built on experience."
-            description="Real products. Real teams. A little more perspective with every build."
-          />
+          <SectionHeader eyebrow="02 / Career" title="Experience" />
           <a
             className="text-link"
             href={siteConfig.resumeUrl}
             download={siteConfig.resumeDownloadFileName}
           >
-            The full story, in a PDF <ArrowDownToLine size={16} />
+            Download résumé <ArrowDownToLine size={16} />
           </a>
         </div>
         <div className="experience-list">
           {siteConfig.experience.map((item, i) => (
             <details
               className="experience-item"
+              data-reveal
               key={item.company}
               open={i === 0}
             >
               <summary>
-                <span className="experience-number mono">0{i + 1}</span>
+                <span className="timeline-dot" />
                 <span className="experience-summary">
                   <span className="experience-period mono">
                     {item.period}
@@ -40,7 +37,18 @@ export function Experience() {
                 <Plus className="experience-expand" size={20} />
               </summary>
               <div className="experience-details">
-                <p className="experience-location">{item.location}</p>
+                <p className="experience-location">
+                  {item.location}
+                  {item.companyUrl && (
+                    <a
+                      href={item.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Company site ↗
+                    </a>
+                  )}
+                </p>
                 <ul>
                   {item.bullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>

@@ -1,112 +1,107 @@
 .artwork {
   position: relative;
   isolation: isolate;
-  width: 100%;
-  height: 100%;
-  min-height: 280px;
+  width: 124%;
+  aspect-ratio: 1;
+  margin: -13% -14% -13% -10%;
+  background: radial-gradient(
+    ellipse 49% 47% at 50% 50%,
+    #0759e342 0%,
+    #0946cd17 58%,
+    transparent 98%
+  );
 }
-
+.grid,
+.stars {
+  position: absolute;
+  inset: -13% -24%;
+  pointer-events: none;
+}
+.grid {
+  background-image:
+    linear-gradient(27deg, transparent 49.4%, #478cef2b 50%, transparent 50.6%),
+    linear-gradient(-27deg, transparent 49.4%, #478cef2b 50%, transparent 50.6%);
+  background-size: 108px 55px;
+  mask-image: radial-gradient(ellipse closest-side, #000 40%, transparent);
+}
+.stars {
+  background-image:
+    radial-gradient(2px 2px at 58% 34%, #75e6ff, transparent),
+    radial-gradient(1.4px 1.4px at 35% 85%, #527ff6, transparent),
+    radial-gradient(1px 1px at 18% 55%, #90c0ff, transparent),
+    radial-gradient(1.6px 1.6px at 85% 28%, #4d9bff, transparent);
+  background-size:
+    233px 211px,
+    135px 147px,
+    85px 113px,
+    104px 159px;
+  mask-image: radial-gradient(ellipse closest-side, #000 45%, transparent);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to {
+    transform: translate3d(-12px, -34px, 0);
+  }
+}
+.artwork[data-paused="true"] .stars {
+  animation-play-state: paused;
+}
+.shadow {
+  position: absolute;
+  bottom: 6%;
+  left: 12%;
+  right: 12%;
+  height: 14%;
+  background: radial-gradient(
+    ellipse,
+    #174ddd3d 4%,
+    #1645bc26 35%,
+    transparent 65%
+  );
+}
 .canvasHost,
-.fallback {
+.poster {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  transition: opacity 0.45s;
 }
-
 .canvasHost {
   opacity: 0;
-  transition: opacity 600ms ease;
+  cursor: grab;
 }
-
-.canvasHost canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
+.canvasHost:active {
+  cursor: grabbing;
 }
-
-.fallback {
-  overflow: visible;
-  transition: opacity 600ms ease;
+.artwork[data-paused="true"] .canvasHost {
+  cursor: default;
 }
-
 .artwork[data-ready="true"] .canvasHost {
   opacity: 1;
 }
-.artwork[data-ready="true"] .fallback {
+.artwork[data-ready="true"] .poster {
   opacity: 0;
 }
-
-.ground {
-  position: absolute;
-  left: 21%;
-  right: 12%;
-  height: 12%;
-  bottom: 13%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(89, 67, 42, 0.16), transparent 67%);
-  filter: blur(10px);
-  transform: rotate(-8deg);
-}
-
-.orbit {
-  position: absolute;
-  width: 96%;
-  height: 55%;
-  left: 1%;
-  top: 25%;
-  border: 1px dashed var(--line, #d9d8d0);
-  border-radius: 50%;
-  transform: rotate(-28deg);
-}
-
-.axis {
-  position: absolute;
-  right: 11%;
-  top: 18%;
-  color: var(--secondary, #8b877f);
-  font: 300 24px/1 monospace;
-}
-
 .motionButton {
   position: absolute;
-  right: 18px;
-  bottom: 18px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 36px;
-  padding: 9px 12px;
-  border: 1px solid rgba(89, 82, 69, 0.2);
-  border-radius: 999px;
-  background: rgba(245, 243, 238, 0.86);
-  color: #5f5b53;
-  font-family: inherit;
-  font-weight: 500;
-  line-height: 1.2;
-  font-size: 10px;
-  letter-spacing: 0.015em;
-  cursor: pointer;
-  transition:
-    color 180ms,
-    border-color 180ms,
-    background 180ms;
+  bottom: 10%;
+  right: 10%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--surface);
+  border-radius: 50%;
+  color: var(--secondary);
+  border: 1px solid var(--line);
 }
-
 .motionButton:hover {
-  color: #22211e;
-  border-color: #8a8378;
-  background: #fffdf6;
+  border-color: var(--accent);
+  color: var(--accent);
 }
-.motionButton:focus-visible {
-  outline: 2px solid #d7411b;
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .canvasHost,
-  .fallback,
-  .motionButton {
-    transition: none;
+@media (max-width: 800px) {
+  .artwork {
+    width: min(115%, 530px);
+    margin: -5% 0 -6%;
+    justify-self: center;
   }
 }

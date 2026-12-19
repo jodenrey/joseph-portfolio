@@ -1,87 +1,52 @@
 import {
-  ArrowDown,
-  ArrowDownToLine,
   ArrowUpRight,
   Github,
   Linkedin,
+  Mail,
+  MapPin,
+  Mouse,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { HeroSculpture } from "@/components/three/hero-sculpture";
 
 export function Hero() {
+  const parts = siteConfig.fullName.split(" ");
+  const surname = parts.pop();
   return (
-    <section id="top" className="hero-section">
-      <div className="container">
-        <div className="hero-topline mono">
-          <span>
-            <span className="status-dot" />
-            SOFTWARE ENGINEER
-          </span>
-          <span>BASED IN THE PHILIPPINES · GMT+8</span>
-        </div>
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <p className="hero-intro">
-              Hey, I’m Joseph Dennis Reyes <span aria-hidden="true">↗</span>
-            </p>
-            <h1>
-              Thoughtfully
-              <br />
-              built.
-              <br />
-              <span>Fully stacked.</span>
-            </h1>
-            <p className="hero-description">
-              I turn complex ideas into intuitive digital experiences. From the
-              first interaction to the API behind it.
-            </p>
-            <div className="hero-actions">
-              <a href="#projects" className="button button-primary">
-                Explore my work <ArrowUpRight size={19} />
-              </a>
-              <a
-                href={siteConfig.resumeUrl}
-                download={siteConfig.resumeDownloadFileName}
-                className="button button-outline"
-              >
-                Download resume <ArrowDownToLine size={17} />
-              </a>
-            </div>
-            <div className="hero-current">
-              <span className="status-dot" />
-              <span>
-                Currently building at <a href="#experience">Atlas Geotech</a>
-              </span>
-            </div>
-          </div>
-          <div className="hero-art">
-            <span className="art-coordinate mono" aria-hidden="true">
-              FIG. 01 — THE BUILDING BLOCKS
-            </span>
-            <div className="sculpture-stage">
-              <HeroSculpture />
-            </div>
-            <div className="art-caption mono">
-              <span>IDEA → INTERFACE → INFRASTRUCTURE</span>
-              <span aria-hidden="true">[ JDR ]</span>
-            </div>
-          </div>
-        </div>
-        <div className="hero-bottom">
-          <a href="#projects" className="scroll-link mono">
-            <ArrowDown size={15} /> SCROLL TO EXPLORE
+    <section id="top" className="hero-section" aria-labelledby="hero-name">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <a href="#contact" className="availability">
+            <i />
+            {siteConfig.availability}
           </a>
-          <span className="hero-specialties">
-            Web applications <i /> Mobile experiences <i /> Reliable systems
-          </span>
-          <div className="hero-socials">
+          <h1 id="hero-name">
+            <span>{parts.join(" ")}</span>{" "}
+            <span>
+              {surname}
+              <span className="period" aria-hidden="true">
+                .
+              </span>
+            </span>
+          </h1>
+          <p className="hero-role">{siteConfig.role}</p>
+          <p className="hero-description">{siteConfig.tagline}</p>
+          <div className="hero-actions">
+            <a href="#projects" className="button button-primary">
+              View projects <ArrowUpRight size={19} />
+            </a>
+            <a href="#contact" className="button button-outline">
+              Get in touch <Mail size={17} />
+            </a>
+          </div>
+          <div className="hero-meta">
             <a
               href={siteConfig.socials.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Joseph on GitHub"
             >
-              <Github size={19} />
+              <Github size={21} />
             </a>
             <a
               href={siteConfig.socials.linkedin}
@@ -89,10 +54,20 @@ export function Hero() {
               rel="noopener noreferrer"
               aria-label="Joseph on LinkedIn"
             >
-              <Linkedin size={19} />
+              <Linkedin size={21} />
             </a>
+            <a href={siteConfig.socials.email} aria-label="Email Joseph">
+              <Mail size={21} />
+            </a>
+            <span>
+              <MapPin size={16} /> {siteConfig.location}
+            </span>
           </div>
         </div>
+        <HeroSculpture />
+        <a className="scroll-link mono" href="#projects">
+          <Mouse size={18} /> Scroll to explore
+        </a>
       </div>
     </section>
   );

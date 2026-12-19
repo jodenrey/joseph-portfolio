@@ -1,7 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, Check, Github, Linkedin, Send } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  Check,
+  Github,
+  Linkedin,
+  Send,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 type FormState = "idle" | "submitting" | "success" | "error";
@@ -62,13 +69,11 @@ export function Contact() {
       className="contact-section section"
       aria-labelledby="contact-heading"
     >
-      <div className="container contact-grid">
-        <div className="contact-copy">
-          <p className="section-kicker">04 / Let’s connect</p>
+      <div className="wrap contact-grid">
+        <div className="contact-copy" data-reveal>
+          <p className="section-kicker">06 / Contact</p>
           <h2 id="contact-heading" className="contact-title">
-            Have something
-            <br />
-            in mind?
+            Have something in mind?
             <br />
             <span>Let’s build it.</span>
           </h2>
@@ -98,6 +103,12 @@ export function Contact() {
               <Linkedin size={17} aria-hidden="true" /> LinkedIn
               <ArrowUpRight size={14} aria-hidden="true" />
               <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a
+              href={siteConfig.resumeUrl}
+              download={siteConfig.resumeDownloadFileName}
+            >
+              <ArrowDownToLine size={17} aria-hidden="true" /> Résumé
             </a>
           </div>
         </div>

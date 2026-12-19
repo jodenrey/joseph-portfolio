@@ -1,0 +1,300 @@
+/* Work */
+.project-toolbar {
+  margin: 40px 0 26px;
+}
+.project-count {
+  color: var(--muted);
+}
+.project-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.project-filters button {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--secondary);
+  border-radius: 9px;
+  border: 1px solid transparent;
+  padding: 10px 14px;
+}
+.project-filters button:hover,
+.project-links a:hover,
+.study-trigger:hover {
+  color: var(--accent);
+}
+.project-filters button[aria-pressed="true"] {
+  background: var(--surface);
+  border-color: var(--edge);
+  color: var(--ink);
+}
+.project-filters button span {
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.project-filters button[aria-pressed="true"] span,
+.study-trigger {
+  color: var(--accent);
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 10px;
+  perspective: 1100px;
+  transition: border-color 0.25s;
+}
+.project-card:hover,
+.project-card:focus-within {
+  border-color: var(--edge);
+}
+.preview {
+  position: relative;
+}
+.project-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(15px, 1.7vw, 28px) clamp(10px, 1.4vw, 20px) 12px;
+}
+.project-copy > .mono {
+  color: var(--muted);
+  font-size: 10px;
+  margin: 6px 0 10px;
+}
+.project-description,
+.archive-row p,
+.study-body > p,
+.study-body details li {
+  font-size: 15px;
+  color: var(--secondary);
+  line-height: 1.7;
+}
+.project-description {
+  margin: 12px 0 20px;
+}
+.project-copy > .tags {
+  margin-bottom: 24px;
+}
+.project-card[data-lead="true"] {
+  grid-column: 1 / -1;
+}
+@media (min-width: 850px) {
+  .project-card[data-lead="true"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr);
+    align-items: center;
+    gap: clamp(8px, 1vw, 16px);
+  }
+  .project-card[data-lead="true"] .project-copy {
+    padding: clamp(16px, 2vw, 36px);
+  }
+  .project-card[data-lead="true"] .project-copy > h3 {
+    font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+  }
+  .project-card[data-lead="true"] .preview {
+    align-self: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-card[data-lead="true"] .preview .project-art {
+    width: 100%;
+    min-height: 100%;
+  }
+}
+.card-actions {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.card-actions > .study-trigger:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+}
+.card-actions > .study-trigger:hover {
+  color: var(--ink);
+}
+.project-links,
+.project-links a {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.project-links {
+  position: relative;
+}
+.project-links a {
+  font-size: 14px;
+  gap: 6px;
+  min-height: 32px;
+}
+.study-trigger {
+  min-height: 32px;
+}
+.all-projects-button {
+  display: flex;
+  margin: 36px auto 0;
+}
+.archive-row {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 5%;
+  border-bottom: 1px solid var(--line);
+  padding-block: 32px;
+}
+.archive-row > div > .tags,
+.archive-actions {
+  margin-top: 14px;
+}
+.archive-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.section .archive-row h3 {
+  font-size: 1.25rem;
+}
+.archive-row .section-kicker {
+  font-size: 10px;
+}
+/* Native case study reader */
+html:has(.study[open]) {
+  overflow: hidden;
+}
+.study {
+  position: fixed;
+  margin: auto;
+  max-height: 88dvh;
+  width: min(760px, 94%);
+  max-width: none;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 20px;
+  border: 1px solid var(--edge);
+  overscroll-behavior: contain;
+  scroll-padding-block: 96px 16px;
+  box-shadow: 0 30px 100px #0006;
+}
+.study::backdrop {
+  background: #02040bd9;
+  backdrop-filter: blur(6px);
+}
+.study-header {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 5%;
+}
+.study-header .icon-button {
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  flex: none;
+}
+.section .study-header h2 {
+  text-wrap: balance;
+  font-size: clamp(1.125rem, 3vw, 1.625rem);
+}
+.study-body {
+  padding: 4% 5% 6%;
+}
+.section .study-body h3 {
+  margin: 24px 0 6px;
+  font-size: 1.1875rem;
+}
+.study-body .tags,
+.study-body details,
+.study-body .project-links {
+  margin-top: 18px;
+}
+.study-body .project-links {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  color: var(--accent);
+}
+.study-body summary {
+  font-size: 14px;
+  color: var(--accent);
+  list-style: revert;
+}
+.study-body details ul,
+.experience-details ul {
+  list-style: disc;
+  padding-left: 18px;
+}
+.study-body details li,
+.experience-details li {
+  margin-top: 12px;
+}
+.study-body li::marker,
+.experience-details li::marker {
+  color: var(--accent);
+}
+.project-workflow {
+  display: flex;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.project-workflow li {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.project-workflow .mono {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border-radius: 50%;
+}
+.project-workflow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  height: 1px;
+  left: 42px;
+  right: -8px;
+  background: var(--edge);
+}
+@media (max-width: 580px) {
+  .project-workflow {
+    flex-direction: column;
+    padding: 16px;
+    gap: 12px;
+  }
+  .project-workflow li {
+    flex-direction: row;
+    align-items: center;
+  }
+  .project-workflow li:not(:last-child)::after {
+    left: 16px;
+    top: 34px;
+    height: 8px;
+    width: 1px;
+  }
+}

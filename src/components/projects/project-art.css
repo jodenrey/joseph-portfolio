@@ -1,0 +1,190 @@
+.project-art {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 1.63;
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #192845;
+  color: white;
+}
+.art-screenshot-vassist-ai {
+  background:
+    radial-gradient(ellipse at 64% 100%, #ce5439, transparent 74%),
+    linear-gradient(145deg, #55242c, #290d14);
+}
+.art-screenshot-design-genius {
+  background: linear-gradient(143deg, #4c382d, #9b714e 66%, #644734);
+}
+.art-screenshot-isla-capital {
+  background:
+    radial-gradient(ellipse at 90% 120%, #bc8d42aa, transparent 64%),
+    linear-gradient(135deg, #294b69, #122038 75%);
+}
+.art-screenshot-atlas-nhd {
+  background:
+    radial-gradient(ellipse at 40% 120%, #24826f, transparent 75%),
+    linear-gradient(135deg, #112f36, #216061);
+}
+.art-screenshot-atlas-portal,
+.study-screenshot[data-portrait] .study-stage {
+  background:
+    radial-gradient(ellipse at 85% 0%, #335ea0, transparent 72%),
+    linear-gradient(145deg, #143b5d, #0d1b36);
+}
+.art-screenshot-vineyard-attendance {
+  background:
+    radial-gradient(ellipse at 15% 100%, #584d98, transparent 72%),
+    linear-gradient(130deg, #171e42, #36377b);
+}
+.screenshot-label,
+.art-note {
+  position: absolute;
+  inset-inline: 5%;
+  font-size: clamp(8px, 1.72cqw, 11px);
+  display: flex;
+  justify-content: space-between;
+}
+.screenshot-label {
+  top: 4%;
+}
+.art-note {
+  bottom: 4%;
+  letter-spacing: 0.12em;
+}
+.project-cover {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  gap: 4cqw;
+  transition: transform 0.45s cubic-bezier(0.22, 0.68, 0.25, 1);
+}
+.project-screenshot-window {
+  position: relative;
+  width: 83%;
+  aspect-ratio: 16 / 9;
+  border-radius: 1.6cqw;
+  box-shadow:
+    0 3cqw 6cqw #0005,
+    0 0 0 1px #ffffff38;
+  overflow: hidden;
+}
+.project-cover[data-portrait] .project-screenshot-window {
+  width: 21cqw;
+  aspect-ratio: 430 / 932;
+  border-radius: 2cqw;
+  box-shadow:
+    0 0 0 0.55cqw #0a1020,
+    0 0 0 0.7cqw #ffffff50,
+    0 2cqw 5cqw #0208168c;
+}
+.project-cover[data-portrait] .project-screenshot-window:nth-child(2) {
+  order: -1;
+  transform: scale(0.92) rotate(-5deg);
+}
+.project-cover[data-portrait] .project-screenshot-window:nth-child(3) {
+  transform: scale(0.92) rotate(5deg);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:is(:hover, :focus-within) .project-cover {
+    transform: scale(1.035);
+  }
+}
+.study-stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: var(--card);
+}
+.study-stage a {
+  position: absolute;
+  inset: 0;
+  cursor: zoom-in;
+}
+.study-stage a:focus-visible {
+  outline-offset: -3px;
+}
+.study-stage img {
+  object-fit: contain;
+}
+.study-stage a svg,
+.study-stage button {
+  position: absolute;
+  border: 1px solid #fff3;
+  background: #06080dce;
+  color: white;
+}
+.study-stage a svg {
+  right: 12px;
+  bottom: 12px;
+  border-radius: 8px;
+  padding: 8px;
+  box-sizing: content-box;
+}
+.study-stage a:hover svg,
+.study-stage button:hover {
+  background: #06080d;
+  color: #57dbff;
+}
+.study-screenshot[data-portrait] .study-stage {
+  height: clamp(300px, 54dvh, 540px);
+  aspect-ratio: auto;
+}
+.study-screenshot[data-portrait] img {
+  padding-inline: 52px;
+}
+.study-stage button {
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 9px;
+  border-radius: 50%;
+}
+.study-stage button:first-of-type {
+  left: 2%;
+}
+.study-stage button:last-of-type {
+  right: 2%;
+}
+.study-screenshot figcaption,
+.study-screenshot [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.study-screenshot figcaption {
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.study-screenshot figcaption button {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.study-screenshot figcaption button[aria-pressed="true"],
+.study-screenshot figcaption button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+@media (max-width: 700px) {
+  .project-art {
+    border-radius: 11px;
+  }
+  .study-screenshot figcaption button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 365px) {
+  .study-screenshot [role="group"] {
+    gap: 5px;
+  }
+  .study-screenshot figcaption button {
+    padding-inline: 7px;
+  }
+}

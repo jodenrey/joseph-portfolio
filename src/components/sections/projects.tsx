@@ -1,9 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ArrowUpRight, Github, Plus } from "lucide-react";
-import { siteConfig, type Project } from "@/config/site";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { SectionHeader } from "@/components/ui/section-header";
+import {
+  CaseStudy,
+  ProjectLinks,
+  StackTags,
+} from "@/components/projects/case-study";
 import { ProjectArt } from "@/components/projects/project-art";
 
 const filters = [
@@ -12,58 +17,27 @@ const filters = [
   { value: "enterprise", label: "Enterprise" },
   { value: "tools", label: "Tools" },
 ] as const;
-const featured = ["atlas-nhd", "vassist-ai", "atlas-portal", "design-genius"];
 const categoryNames = {
   product: "PRODUCT DEVELOPMENT",
   enterprise: "ENTERPRISE APPLICATION",
   tools: "TOOLS & AUTOMATION",
 };
 
-function ProjectLinks({ project }: { project: Project }) {
-  return (
-    <div className="project-links">
-      {project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Visit ${project.title}`}
-        >
-          Visit site <ArrowUpRight size={15} />
-        </a>
-      )}
-      {project.repoUrl && (
-        <a
-          href={project.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${project.title} source on GitHub`}
-        >
-          <Github size={15} /> Source
-        </a>
-      )}
-    </div>
-  );
-}
-
 export function Projects() {
-  const [filter, setFilter] = useState<string>("all");
+  const [filter, setFilter] =
+    useState<(typeof filters)[number]["value"]>("all");
   const [expanded, setExpanded] = useState(false);
   const projects = siteConfig.projects.filter(
     (p) => filter === "all" || p.category === filter,
   );
-  const illustrated = projects.filter((p) => featured.includes(p.id));
-  const other = projects.filter((p) => !featured.includes(p.id));
+  const featured = projects.filter((p) => p.preview.kind !== "workflow");
+  const other = projects.filter((p) => p.preview.kind === "workflow");
   const showOther = expanded || filter !== "all";
   return (
     <section id="projects" className="section projects-section">
-      <div className="container">
+      <div className="wrap">
         <div className="section-heading-row">
-          <SectionHeader
-            eyebrow="01 / SELECTED WORK"
-            title="Ideas, brought to life."
-            description="A selection of products, platforms, and useful things I’ve helped build."
-          />
+          <SectionHeader eyebrow="01 / Portfolio" title="Selected projects" />
           <a
             href={siteConfig.socials.github}
             target="_blank"
@@ -101,50 +75,59 @@ export function Projects() {
             {String(projects.length).padStart(2, "0")} PROJECTS
           </span>
         </div>
-        {illustrated.length > 0 && (
-          <div className="projects-grid">
-            {illustrated.map((project, i) => (
-              <article className="project-card" key={project.id}>
-                <ProjectArt id={project.id} />
-                <div className="project-card-meta mono">
-                  <span>{categoryNames[project.category]}</span>
-                  <span>0{i + 1}</span>
+        {featured.length > 0 && (
+          <div className="projects-grid" key={filter}>
+            {featured.map((project, index) => (
+              <article
+                className="project-card"
+                id={project.id}
+                key={project.id}
+                data-lead={index === 0 && featured.length % 2 === 1}
+              >
+                <div className="preview">
+                  <ProjectArt project={project} />
                 </div>
-                <div className="project-title-row">
+                <div className="project-copy">
+                  <p className="mono">{categoryNames[project.category]}</p>
                   <h3>{project.title}</h3>
-                  <ProjectLinks project={project} />
+                  <p className="project-description">{project.description}</p>
+                  <StackTags project={project} />
+                  <div className="card-actions">
+                    <CaseStudy project={project} />
+                    <ProjectLinks project={project} />
+                  </div>
                 </div>
-                <p className="project-description">{project.description}</p>
-                <div className="project-stack">
-                  {project.stack.map((tech) => (
-                    <span key={tech}>{tech}</span>
-                  ))}
-                </div>
-                {project.bullets && (
-                  <details className="project-details">
-                    <summary>
-                      Inside the build <Plus size={14} />
-                    </summary>
-                    <ul>
-                      {project.bullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
               </article>
             ))}
           </div>
         )}
         {other.length > 0 && (
           <>
+            {filter === "all" && (
+              <button
+                type="button"
+                className="button button-outline all-projects-button"
+                aria-expanded={expanded}
+                aria-controls="more-projects"
+                onClick={() => setExpanded(!expanded)}
+              >
+                {expanded
+                  ? "Hide project archive"
+                  : `Explore ${other.length} more projects`}
+                <ArrowDown size={16} className={expanded ? "rotate-180" : ""} />
+              </button>
+            )}
             <div
               id="more-projects"
               hidden={!showOther}
               className="project-archive"
             >
               {other.map((project) => (
-                <article className="archive-row" key={project.id}>
+                <article
+                  className="archive-row"
+                  key={project.id}
+                  id={project.id}
+                >
                   <div>
                     <span className="section-kicker">
                       {categoryNames[project.category]}
@@ -153,30 +136,15 @@ export function Projects() {
                   </div>
                   <div>
                     <p>{project.description}</p>
-                    <div className="project-stack">
-                      {project.stack.map((tech) => (
-                        <span key={tech}>{tech}</span>
-                      ))}
+                    <StackTags project={project} />
+                    <div className="archive-actions">
+                      <CaseStudy project={project} />
+                      <ProjectLinks project={project} />
                     </div>
-                    <ProjectLinks project={project} />
                   </div>
                 </article>
               ))}
             </div>
-            {filter === "all" && (
-              <button
-                type="button"
-                className="all-projects-button"
-                aria-expanded={expanded}
-                aria-controls="more-projects"
-                onClick={() => setExpanded(!expanded)}
-              >
-                {expanded
-                  ? "Show selected work"
-                  : `Explore ${other.length} more projects`}
-                <ArrowDown size={16} className={expanded ? "rotate-180" : ""} />
-              </button>
-            )}
           </>
         )}
       </div>

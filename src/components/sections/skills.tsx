@@ -1,32 +1,66 @@
-import { Braces, Layers3, Server } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import {
+  ArrowUpRight,
+  BrainCircuit,
+  Cloud,
+  Database,
+  Layers3,
+  Server,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
-const icons = [Braces, Server, Layers3];
+import { SectionHeader } from "@/components/ui/section-header";
+import { SkillIcon } from "./skill-icon";
+
+const icons = [Layers3, Server, Database, Cloud, BrainCircuit];
+
 export function Skills() {
+  const [selected, setSelected] = useState(0);
+  const active = siteConfig.skillGroups[selected];
   return (
-    <section id="skills" className="skills-section">
-      <div className="container">
-        <div className="skills-heading">
-          <p className="section-kicker">THE TOOLKIT</p>
-          <h2>Good ideas deserve the right tools.</h2>
-        </div>
+    <section id="skills" className="section skills-section">
+      <div className="wrap">
+        <SectionHeader eyebrow="04 / Expertise" title="Technical skills" />
         <div className="skills-grid">
-          {siteConfig.skillGroups.map((group, i) => {
-            const Icon = icons[i % icons.length];
-            return (
-              <article className="skill-group" key={group.category}>
-                <div className="skill-group-title">
-                  <Icon size={23} />
-                  <h3>{group.category}</h3>
-                  <span className="mono">0{i + 1}</span>
-                </div>
-                <div className="skill-tags">
-                  {group.items.map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
+          <div
+            className="skill-selector"
+            role="group"
+            aria-label="Explore skills"
+          >
+            {siteConfig.skillGroups.map((group, i) => {
+              const GroupIcon = icons[i] ?? Layers3;
+              return (
+                <button
+                  key={group.category}
+                  aria-pressed={selected === i}
+                  aria-controls="skill-panel"
+                  onClick={() => setSelected(i)}
+                >
+                  <GroupIcon size={21} /> {group.category}{" "}
+                  <ArrowUpRight size={18} />
+                </button>
+              );
+            })}
+          </div>
+          <div
+            className="skill-panel"
+            id="skill-panel"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <div key={selected}>
+              <h3>{active.category}</h3>
+              <ul className="skill-list">
+                {active.items.map((item) => (
+                  <li key={item}>
+                    <SkillIcon name={item} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>

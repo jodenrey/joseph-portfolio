@@ -3,12 +3,44 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownToLine, ArrowUpRight, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { Wordmark } from "./ui/wordmark";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Navbar() {
+  const [active, setActive] = useState("#top");
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const sections = siteConfig.nav.map(({ href }) =>
+      document.querySelector(href),
+    );
+    let last = "";
+    const update = () => {
+      const atBottom =
+        Math.ceil(window.innerHeight + window.scrollY) >=
+        document.documentElement.scrollHeight;
+      const current = sections
+        .filter(
+          (section) =>
+            section &&
+            section.getBoundingClientRect().top <= window.innerHeight * 0.36,
+        )
+        .pop();
+      const next = atBottom ? "#contact" : "#" + (current?.id ?? "top");
+      if (last === next) return;
+      last = next;
+      setActive(next);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -18,45 +50,39 @@ export function Navbar() {
         toggleRef.current?.focus();
       }
     };
-    const closeOutside = (event: PointerEvent) => {
+    const closeOutside = (event: PointerEvent | FocusEvent) => {
       if (!menuRef.current?.contains(event.target as Node)) setOpen(false);
     };
-    const media = window.matchMedia("(min-width: 900px)");
+    const media = window.matchMedia("(min-width: 980px)");
     const closeOnDesktop = () => {
       if (media.matches) setOpen(false);
     };
     document.addEventListener("keydown", closeOnEscape);
     document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     media.addEventListener("change", closeOnDesktop);
     return () => {
       document.removeEventListener("keydown", closeOnEscape);
       document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
       media.removeEventListener("change", closeOnDesktop);
     };
   }, [open]);
 
   return (
     <header className="site-header" ref={menuRef}>
-      <div className="container nav-inner">
-        <a
-          href="#top"
-          className="wordmark"
-          aria-label={`${siteConfig.fullName}, home`}
-        >
-          <span className="brand-mark" aria-hidden="true">
-            j<span>.</span>
-          </span>
-          <span>
-            joseph reyes<span className="wordmark-dot">.</span>
-          </span>
-        </a>
+      <div className="wrap nav-inner">
+        <Wordmark onClick={() => setOpen(false)} />
         <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="#projects">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#about">About</a>
-          <a href="#contact">
-            Contact <ArrowUpRight size={12} />
-          </a>
+          {siteConfig.nav.map(({ href, label }) => (
+            <a
+              key={href}
+              href={href}
+              aria-current={active === href ? "location" : undefined}
+            >
+              {label}
+            </a>
+          ))}
         </nav>
         <div className="nav-actions">
           <ThemeToggle />
@@ -66,7 +92,7 @@ export function Navbar() {
             download={siteConfig.resumeDownloadFileName}
           >
             <span>Resume</span>
-            <ArrowDownToLine size={15} />
+            <ArrowDownToLine size={16} />
           </a>
           <button
             className="icon-button menu-toggle"
@@ -83,11 +109,16 @@ export function Navbar() {
       {open && (
         <nav
           id="mobile-nav"
-          className="mobile-nav container"
+          className="mobile-nav wrap"
           aria-label="Mobile navigation"
         >
           {siteConfig.nav.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={active === item.href ? "location" : undefined}
+              onClick={() => setOpen(false)}
+            >
               {item.label}
               <ArrowUpRight size={18} />
             </a>

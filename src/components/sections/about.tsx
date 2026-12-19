@@ -1,52 +1,55 @@
 import Image from "next/image";
 import profileImage from "../../../public/images/profile.png";
-import { ArrowUpRight, Coffee, MapPin } from "lucide-react";
+import { ArrowUpRight, GraduationCap, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { SectionHeader } from "@/components/ui/section-header";
+import { GitHubActivity } from "./github-activity";
 
 export function About() {
   return (
     <section id="about" className="section about-section">
-      <div className="container about-grid">
-        <div className="portrait-block">
+      <div className="wrap">
+        <SectionHeader eyebrow="03 / About me" title="Behind the code" />
+        <div className="about-grid">
           <div className="portrait-frame">
             <Image
               src={profileImage}
-              alt="Joseph Dennis Reyes"
+              alt="Joseph Dennis Reyes by the waterfront"
               fill
-              sizes="(max-width: 700px) 85vw, 380px"
+              sizes="(max-width: 700px) 90vw, (max-width: 1200px) 35vw, 465px"
               className="portrait"
             />
-            <span className="portrait-label mono">
-              THE HUMAN BEHIND THE CODE
+            <span className="portrait-label">
+              <MapPin size={16} />
+              {siteConfig.location}
             </span>
           </div>
-          <div className="portrait-note">
-            <MapPin size={15} /> Philippines <span>GMT+8</span>
-          </div>
-        </div>
-        <div className="about-copy">
-          <p className="section-kicker">03 / A LITTLE ABOUT ME</p>
-          <h2 className="section-title">
-            Curious by nature.
-            <br />
-            <span className="muted-heading">Builder by choice.</span>
-          </h2>
-          {siteConfig.about.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <p>
-            Away from the keyboard, I’m usually watching a film, playing a game,
-            exploring somewhere new, or finding a good cup of coffee.
-          </p>
-          <div className="about-footnote">
-            <span>
-              <Coffee size={17} /> Fueled by curiosity (and coffee).
-            </span>
+          <div className="about-copy">
+            <h3>Hi, I’m Joseph.</h3>
+            {siteConfig.about.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <p>
+              Away from the keyboard, I’m usually watching a film, playing a
+              game, exploring somewhere new, or finding a good cup of coffee.
+            </p>
             <a href="#contact" className="text-link">
               Say hello <ArrowUpRight size={17} />
             </a>
           </div>
+          <a className="about-note" href="#achievements">
+            <span>
+              <span className="mono">
+                <GraduationCap size={17} /> BS Computer Science
+              </span>
+              <span className="note-detail">STI College · 2025</span>
+            </span>
+            <strong>
+              Cum Laude <ArrowUpRight size={19} />
+            </strong>
+          </a>
         </div>
+        <GitHubActivity />
       </div>
     </section>
   );

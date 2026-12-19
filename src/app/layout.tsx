@@ -1,25 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { siteConfig } from "@/config/site";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+import "@/components/projects/projects.css";
+import "@/components/sections/sections.css";
 
 const siteUrl = getSiteUrl();
+const images = siteUrl
+  ? [
+      {
+        url: new URL("/images/social-preview.jpg", siteUrl),
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.fullName} — ${siteConfig.role}`,
+      },
+    ]
+  : undefined;
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -31,6 +31,8 @@ export const metadata: Metadata = {
   description: siteConfig.tagline,
   keywords: [
     "Software Engineer",
+    siteConfig.role,
+    "React Native",
     "Portfolio",
     ".NET",
     "C#",
@@ -43,12 +45,14 @@ export const metadata: Metadata = {
   openGraph: {
     url: siteUrl?.href,
     type: "website",
+    images,
     title: `${siteConfig.fullName} — ${siteConfig.role}`,
     description: siteConfig.tagline,
     siteName: siteConfig.fullName,
   },
   twitter: {
     card: "summary_large_image",
+    images,
     title: `${siteConfig.fullName} — ${siteConfig.role}`,
     description: siteConfig.tagline,
   },
@@ -60,8 +64,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f3ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#191918" },
+    { media: "(prefers-color-scheme: light)", color: "#f7faff" },
+    { media: "(prefers-color-scheme: dark)", color: "#06080d" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -73,22 +77,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${jetbrains.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={GeistSans.variable}>
       <body className="min-h-screen font-sans">
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-brand-600 focus:px-3 focus:py-2 focus:text-sm focus:text-white"
-          >
+          <a href="#main" className="skip-link">
             Skip to content
           </a>
           <Navbar />
